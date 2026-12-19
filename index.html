@@ -821,6 +821,54 @@
     box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
   }
 
+  .skill-row.interactive {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .skill-row.interactive:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-1px);
+  }
+
+  .skill-row.done-skill {
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-left: 4px solid var(--accent-green);
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  .skill-row.done-skill .skill-new {
+    color: #6ee7b7;
+  }
+
+  .card-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .card-progress-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .cpp-pending {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+
+  .cpp-done {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.38);
+  }
+
   .skill-old {
     text-decoration: line-through;
     color: #f87171;
@@ -845,6 +893,7 @@
   .sb-keep { background: rgba(16, 185, 129, 0.18); color: #34d399; }
   .sb-replace { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
   .sb-add { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+  .sb-done { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
 
   .tactical-tip {
     font-size: 12px;
@@ -884,12 +933,13 @@
 
   .progress-wrap {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .progress-bar {
-    width: 180px;
+    width: 160px;
     height: 8px;
     background: var(--bg-main);
     border-radius: 999px;
@@ -904,13 +954,84 @@
     transition: width 0.25s ease;
   }
 
+  .ctrl-btn {
+    background: var(--bg-main);
+    border: 1px solid var(--border-bright);
+    color: var(--text-secondary);
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .ctrl-btn:hover {
+    color: #fff;
+    border-color: var(--accent-cyan);
+  }
+
+  .ctrl-btn.active {
+    background: rgba(6, 182, 212, 0.18);
+    border-color: var(--accent-cyan);
+    color: #22d3ee;
+  }
+
+  .ctrl-btn.gist-btn {
+    border-color: rgba(168, 85, 247, 0.45);
+    color: #e9d5ff;
+    background: rgba(168, 85, 247, 0.12);
+  }
+
+  .ctrl-btn.gist-btn:hover {
+    border-color: var(--accent-purple);
+    background: rgba(168, 85, 247, 0.24);
+    color: #fff;
+  }
+
+  .sync-status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-bright);
+    color: var(--text-secondary);
+    background: var(--bg-main);
+    white-space: nowrap;
+  }
+
+  .sync-status-pill.sync-ok {
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.12);
+  }
+
+  .sync-status-pill.sync-busy {
+    color: #22d3ee;
+    border-color: rgba(6, 182, 212, 0.45);
+    background: rgba(6, 182, 212, 0.12);
+  }
+
+  .sync-status-pill.sync-warn {
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.12);
+  }
+
+  .sync-status-pill.sync-err {
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.12);
+  }
+
   .reset-btn {
     background: transparent;
     border: 1px solid var(--border-bright);
     color: var(--text-secondary);
-    padding: 5px 10px;
-    border-radius: 6px;
+    padding: 6px 11px;
+    border-radius: 7px;
     font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
   }
 
@@ -919,10 +1040,68 @@
     border-color: var(--accent-red);
   }
 
-  .checklist-grid {
+  .checklist-groups {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 460px) {
+    .checklist-groups {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .checklist-group {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .checklist-group.all-done {
+    border-color: rgba(16, 185, 129, 0.38);
+  }
+
+  .checklist-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .group-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .group-counter {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    white-space: nowrap;
+  }
+
+  .group-counter.complete {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+
+  .checklist-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
   }
 
   .check-item {
@@ -931,8 +1110,8 @@
     gap: 10px;
     background: var(--bg-main);
     border: 1px solid var(--border);
-    padding: 10px 12px;
-    border-radius: 10px;
+    padding: 9px 11px;
+    border-radius: 9px;
     cursor: pointer;
     transition: all 0.15s ease;
   }
@@ -952,6 +1131,14 @@
     width: 16px;
     height: 16px;
     cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
   }
 
   .check-text {
@@ -959,9 +1146,160 @@
     color: var(--text-primary);
   }
 
+  .check-note {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
   .check-item.done .check-text {
     text-decoration: line-through;
     color: var(--text-secondary);
+  }
+
+  .check-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-right: 4px;
+    text-transform: uppercase;
+  }
+
+  .ct-add { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+  .ct-replace { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .ct-ingame { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+
+  /* GIST CONFIG MODAL */
+  .gist-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .gist-modal-backdrop.open {
+    display: flex;
+  }
+
+  .gist-modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  .gist-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gist-modal-head h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .gist-field {
+    margin-bottom: 14px;
+  }
+
+  .gist-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+  }
+
+  .gist-field input {
+    width: 100%;
+    background: var(--bg-main);
+    border: 1px solid var(--border-bright);
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .gist-field input:focus {
+    border-color: var(--accent-cyan);
+  }
+
+  .gist-hint {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  .gist-modal-feedback {
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    display: none;
+  }
+
+  .gist-modal-feedback.visible {
+    display: block;
+  }
+
+  .gist-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #06b6d4);
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #34d399;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-danger {
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: auto;
   }
 </style>
 </head>
@@ -1131,18 +1469,47 @@
     <div class="checklist-header">
       <div>
         <h2 class="section-title" style="margin-bottom:4px;"><span class="dot" style="background:var(--accent-green)"></span>Checklist Thao Tác Skill Training Trong Game</h2>
-        <p style="font-size:12.5px;color:var(--text-secondary);">Đánh dấu trực tiếp các kỹ năng đã ép/thay xong (tự động lưu trạng thái trên trình duyệt máy tính).</p>
+        <p style="font-size:12.5px;color:var(--text-secondary);">1 skill = 1 dấu tick (tự sinh &amp; đồng bộ 2 chiều với thẻ cầu thủ phía trên). Hỗ trợ đồng bộ Online-First qua GitHub Secret Gist.</p>
       </div>
       <div class="progress-wrap">
         <span id="progress-text" style="font-size:13px;font-weight:700;color:#fff;">0 / 0 hoàn thành</span>
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <button class="ctrl-btn" id="toggle-hide-done-btn" onclick="toggleHideCompleted()">Ẩn mục đã xong</button>
+        <button class="ctrl-btn gist-btn" id="gist-sync-btn" onclick="openGistModal()">Đồng bộ GitHub</button>
+        <span class="sync-status-pill" id="gist-sync-status">Chỉ lưu local</span>
         <button class="reset-btn" onclick="resetChecklist()">Đặt lại</button>
       </div>
     </div>
-    <div class="checklist-grid" id="checklist-container"></div>
+    <div class="checklist-groups" id="checklist-container"></div>
   </div>
 
 </main>
+
+<!-- GITHUB SECRET GIST SYNC MODAL -->
+<div class="gist-modal-backdrop" id="gist-modal-backdrop" onclick="if(event.target===this) closeGistModal()">
+  <div class="gist-modal" role="dialog" aria-modal="true" aria-labelledby="gist-modal-title">
+    <div class="gist-modal-head">
+      <h3 id="gist-modal-title">Đồng bộ tiến độ qua GitHub Secret Gist</h3>
+      <button class="ctrl-btn" onclick="closeGistModal()">✕</button>
+    </div>
+    <div class="gist-field">
+      <label for="gist-id-input">Gist ID</label>
+      <input type="text" id="gist-id-input" placeholder="Ví dụ: a1b2c3d4e5f67890..." autocomplete="off">
+      <div class="gist-hint">ID chuỗi hex ở cuối URL GitHub Secret Gist (file lưu trữ: <code>efootball_progress.json</code>).</div>
+    </div>
+    <div class="gist-field">
+      <label for="gist-token-input">GitHub Token (Fine-grained / Personal Access Token có quyền Gists)</label>
+      <input type="password" id="gist-token-input" placeholder="ghp_... hoặc github_pat_..." autocomplete="off">
+      <div class="gist-hint">Bảo mật: Token và Gist ID <strong>chỉ lưu cục bộ trên trình duyệt của thiết bị này</strong> (<code>localStorage</code>), không bao giờ ghi vào mã nguồn.</div>
+    </div>
+    <div class="gist-modal-feedback" id="gist-modal-feedback"></div>
+    <div class="gist-modal-actions">
+      <button class="btn-danger" id="gist-disconnect-btn" onclick="disconnectGist()">Ngắt kết nối</button>
+      <button class="btn-secondary" onclick="manualPushGist()">Đẩy lên ngay</button>
+      <button class="btn-primary" onclick="saveAndPullGist()">Lưu &amp; Tải về</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const pitchData = {
@@ -1607,35 +1974,122 @@ const playersDB = [
   }
 ];
 
-const checklistItems = [
-  { id: "c16", text: "Wesley Sneijder (104): Add 5 ô trống: Super-sub, Sole Control, Flip Flap, Fighting Spirit, Heel Trick (mở Special Double Touch)" },
-  { id: "c1", text: "Totti (Italia 2000 - Xoay tua): Add Fighting Spirit vào Ô 5 & thay Acrobatic Finishing -> Flip Flap" },
-  { id: "c2", text: "Messi (105): Add Outside Curler vào Ô 5 & thay Knuckle Shot -> Sole Control" },
-  { id: "c3", text: "Hazard (109): Thay Pinpoint Crossing -> Flip Flap (mở Special Double Touch)" },
-  { id: "c4", text: "Torres (102): Thay Knuckle Shot -> Super-sub để tối ưu hóa khi vào sân phút 60+" },
-  { id: "c5", text: "Cruyff (101): Add đủ 4 ô trống: Super-sub, Through Passing, Double Touch, Sole Control" },
-  { id: "c14", text: "Wayne Rooney (107): Giữ Weighted Pass, Rising Shot, Marseille Turn, Double Touch; thay Knuckle Shot -> Through Passing" },
-  { id: "c15", text: "Samuel Eto'o (103): Giữ Through Passing, Long-Range Shooting, One-touch Pass, Fighting Spirit; dư vé thì đổi Aerial Superiority -> Sole Control" },
-  { id: "c6", text: "Patrick Vieira (103): Giữ Blocker, Acrobatic Clearance; thay Knuckle Shot -> One-touch Pass, One-time Shot -> Through Passing, Gamesmanship -> Aerial Superiority" },
-  { id: "c7", text: "Steven Gerrard (102): Giữ One-touch Pass, Sole Control; thay Heading -> Super-sub, Acrobatic Clearance -> Through Passing, Sliding Tackle -> Interception" },
-  { id: "c8", text: "Rijkaard (102): Thay Knuckle Shot -> Outside Curler (hoặc Long-Range Shooting)" },
-  { id: "c9", text: "Dean Huijsen (102): Add Low Lofted Pass (Ô 4) & Outside Curler (Ô 5)" },
-  { id: "c10", text: "Fabio Cannavaro (106): Add One-touch Pass (Ô 4) & Low Lofted Pass (Ô 5)" },
-  { id: "c11", text: "Costacurta (101): Add Aerial Superiority (Ô 5) & thay Pinpoint Crossing -> One-touch Pass" },
-  { id: "c12", text: "Paolo Maldini (102): Thay 3 ô (Long-Range Curler, Track Back, No Look Pass) -> One-touch Pass, Low Lofted Pass, Through Passing + Add Sole Control" },
-  { id: "c13", text: "In-Game Phút 60: TẮT Anchoring ở ô RCF của Messi và chuyển Counter Target sang Torres (LCF)" }
-];
+const STORAGE_KEY = "efootball2026_mourinho_checklist_v3";
+const GIST_CFG_KEY = "efootball2026_github_gist_cfg";
+const GIST_FILENAME = "efootball_progress.json";
+const INGAME_ITEM_ID = "ingame__phut_60";
+const INGAME_ITEM_TEXT = "In-Game Phút 60: TẮT Anchoring ở ô RCF của Messi và chuyển Counter Target sang Torres (LCF)";
+const INGAME_ITEM_NOTE = "Bắt buộc đổi Individual Instructions ngay khi thay người phút 60+ để kích hoạt Shadow Link A.";
+
+let hideCompleted = false;
+let hasLoadedRemote = false;
+let isSavingGist = false;
+let isPullingGist = false;
+let gistSaveTimer = null;
+let localVersion = 0;
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function normalizeSkillName(raw) {
-  return raw.replace(/\s*\(.*?\)\s*/g, "").trim();
+  return String(raw || "").replace(/\s*\(.*?\)\s*/g, "").trim();
+}
+
+function slug(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[đĐ]/g, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+function getSkillCheckId(player, skill) {
+  return `skill__${slug(player.name)}__${slug(normalizeSkillName(skill.text))}`;
+}
+
+function loadChecklistState() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const clean = {};
+    Object.keys(parsed).forEach(k => {
+      if (parsed[k] === true) clean[k] = true;
+    });
+    return clean;
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveChecklistState(state) {
+  try {
+    const clean = {};
+    Object.keys(state || {}).forEach(k => {
+      if (state[k] === true) clean[k] = true;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+  } catch (e) {}
+}
+
+function getChecklistGroups() {
+  const groups = [];
+  playersDB.forEach(p => {
+    const actionSkills = p.skills.filter(s => s.type === "add" || s.type === "replace");
+    if (actionSkills.length === 0) return;
+    groups.push({
+      key: `player__${slug(p.name)}`,
+      title: `${p.name} (${p.ovr} • ${p.pos})`,
+      items: actionSkills.map(s => ({
+        id: getSkillCheckId(p, s),
+        type: s.type,
+        oldSkill: s.old || "",
+        newSkill: s.text,
+        note: s.note || ""
+      }))
+    });
+  });
+  groups.push({
+    key: "ingame",
+    title: "Lưu ý In-Game (Phút 60+)",
+    items: [
+      {
+        id: INGAME_ITEM_ID,
+        type: "ingame",
+        text: INGAME_ITEM_TEXT,
+        note: INGAME_ITEM_NOTE
+      }
+    ]
+  });
+  return groups;
+}
+
+function getAllChecklistItems() {
+  return getChecklistGroups().flatMap(g => g.items);
+}
+
+function getPlayerProgress(player, state) {
+  const actionSkills = player.skills.filter(s => s.type === "add" || s.type === "replace");
+  const total = actionSkills.length;
+  const done = actionSkills.filter(s => !!state[getSkillCheckId(player, s)]).length;
+  return { total, done, remaining: total - done };
 }
 
 function getNeededSkillsSummary() {
+  const state = loadChecklistState();
   const counts = {};
   playersDB.forEach(p => {
     const seenForPlayer = new Set();
     p.skills.forEach(s => {
       if (s.type === "replace" || s.type === "add") {
+        if (state[getSkillCheckId(p, s)]) return;
         const clean = normalizeSkillName(s.text);
         if (!seenForPlayer.has(clean)) {
           seenForPlayer.add(clean);
@@ -1662,8 +2116,8 @@ function renderSkillPills() {
     </button>
   `;
   const pillsHtml = summary.map(item => `
-    <button class="skill-pill ${currentSkillFilter === item.name ? "active" : ""}" onclick="selectSkillFilter('${item.name.replace(/'/g, "\\'")}')">
-      <span>${item.name}</span>
+    <button class="skill-pill ${currentSkillFilter === item.name ? "active" : ""}" onclick="selectSkillFilter('${item.name.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}')">
+      <span>${escapeHtml(item.name)}</span>
       <span class="count-badge">${item.count}</span>
     </button>
   `).join("");
@@ -1717,16 +2171,22 @@ function switchHalf(half) {
 }
 
 function renderPlayers() {
+  const state = loadChecklistState();
   const container = document.getElementById("players-container");
   const filtered = playersDB.filter(p => {
+    const prog = getPlayerProgress(p, state);
     const matchFilter =
       currentFilter === "all" ||
-      (currentFilter === "action-needed" && p.needsAction) ||
+      (currentFilter === "action-needed" && prog.remaining > 0) ||
       p.group === currentFilter;
 
     const matchSkill =
       !currentSkillFilter ||
-      p.skills.some(s => (s.type === "replace" || s.type === "add") && normalizeSkillName(s.text) === currentSkillFilter);
+      p.skills.some(s =>
+        (s.type === "replace" || s.type === "add") &&
+        !state[getSkillCheckId(p, s)] &&
+        normalizeSkillName(s.text) === currentSkillFilter
+      );
 
     const q = currentSearch.toLowerCase().trim();
     if (!q) return matchFilter && matchSkill;
@@ -1744,7 +2204,7 @@ function renderPlayers() {
   const bannerText = document.getElementById("active-skill-text");
   if (currentSkillFilter) {
     banner.classList.add("visible");
-    bannerText.innerHTML = `🎯 Đang tra cứu thẻ skill <strong>${currentSkillFilter}</strong> — Có <strong>${filtered.length} cầu thủ</strong> đang hiển thị cần ép hoặc thay thế kỹ năng này.`;
+    bannerText.innerHTML = `🎯 Đang tra cứu thẻ skill <strong>${escapeHtml(currentSkillFilter)}</strong> — Có <strong>${filtered.length} cầu thủ</strong> đang hiển thị cần ép hoặc thay thế kỹ năng này.`;
   } else {
     banner.classList.remove("visible");
   }
@@ -1760,65 +2220,107 @@ function renderPlayers() {
     return;
   }
 
-  container.innerHTML = filtered.map(p => `
-    <div class="player-card">
-      <div class="card-header">
-        <div class="player-title-wrap">
-          <div class="ovr-badge ${p.ovrClass}">
-            <span class="ovr-num">${p.ovr}</span>
-            <span class="ovr-pos">${p.pos}</span>
-          </div>
-          <div>
-            <div class="player-name">${p.name}</div>
-            <div class="player-meta">${p.playstyle}</div>
-          </div>
-        </div>
-        <span class="phase-tag ${p.phaseClass}">${p.phase}</span>
-      </div>
+  container.innerHTML = filtered.map(p => {
+    const prog = getPlayerProgress(p, state);
+    const cardStatusHtml = prog.remaining === 0
+      ? `<span class="card-progress-pill cpp-done">Hoàn thiện ✓</span>`
+      : `<span class="card-progress-pill cpp-pending">Còn ${prog.remaining}/${prog.total} yêu cầu</span>`;
 
-      <div class="stats-strip">
-        ${p.stats.map(st => `<span class="stat-chip"><strong>${st}</strong></span>`).join("")}
-      </div>
-
-      <div>
-        <div class="block-label">Booster Slot (Giữ / Trạng thái)</div>
-        <div class="booster-list">
-          ${p.boosters.map(b => `
-            <div class="booster-item">
-              <div>
-                <div class="booster-name">${b.name}</div>
-                <div class="booster-stats">${b.desc}</div>
-              </div>
-              <span class="${b.status === 'keep' ? 'tag-keep' : 'tag-none'}">${b.status === 'keep' ? 'GIỮ NGUYÊN' : 'TRỐNG'}</span>
+    return `
+      <div class="player-card">
+        <div class="card-header">
+          <div class="player-title-wrap">
+            <div class="ovr-badge ${p.ovrClass}">
+              <span class="ovr-num">${p.ovr}</span>
+              <span class="ovr-pos">${p.pos}</span>
             </div>
-          `).join("")}
+            <div>
+              <div class="player-name">${escapeHtml(p.name)}</div>
+              <div class="player-meta">${escapeHtml(p.playstyle)}</div>
+            </div>
+          </div>
+          <div class="card-header-right">
+            <span class="phase-tag ${p.phaseClass}">${escapeHtml(p.phase)}</span>
+            ${cardStatusHtml}
+          </div>
         </div>
-      </div>
 
-      <div>
-        <div class="block-label">Additional Skills (Giữ / Thay thế / Thêm mới)</div>
-        <div class="skill-rows">
-          ${p.skills.map(s => {
-            const isHighlighted = currentSkillFilter && (s.type === "replace" || s.type === "add") && normalizeSkillName(s.text) === currentSkillFilter;
-            const label = isHighlighted ? "DÙNG THẺ NÀY" : (s.type === "keep" ? "GIỮ" : (s.type === "replace" ? "THAY THẾ" : "THÊM MỚI"));
-            const badgeCls = s.type === "keep" ? "sb-keep" : (s.type === "replace" ? "sb-replace" : "sb-add");
-            return `
-              <div class="skill-row ${s.type} ${isHighlighted ? "skill-highlight" : ""}">
+        <div class="stats-strip">
+          ${p.stats.map(st => `<span class="stat-chip"><strong>${escapeHtml(st)}</strong></span>`).join("")}
+        </div>
+
+        <div>
+          <div class="block-label">Booster Slot (Giữ / Trạng thái)</div>
+          <div class="booster-list">
+            ${p.boosters.map(b => `
+              <div class="booster-item">
                 <div>
-                  ${s.old ? `<span class="skill-old">${s.old}</span> → ` : ""}
-                  <span class="skill-new">${s.text}</span>
-                  <div style="font-size:11px;color:var(--text-secondary)">${s.note}</div>
+                  <div class="booster-name">${escapeHtml(b.name)}</div>
+                  <div class="booster-stats">${escapeHtml(b.desc)}</div>
                 </div>
-                <span class="skill-badge ${badgeCls}">${label}</span>
+                <span class="${b.status === 'keep' ? 'tag-keep' : 'tag-none'}">${b.status === 'keep' ? 'GIỮ NGUYÊN' : 'TRỐNG'}</span>
               </div>
-            `;
-          }).join("")}
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="tactical-tip">💡 ${p.tip}</div>
-    </div>
-  `).join("");
+        <div>
+          <div class="block-label">Additional Skills (Giữ / Thay thế / Thêm mới)</div>
+          <div class="skill-rows">
+            ${p.skills.map(s => {
+              const isAction = s.type === "replace" || s.type === "add";
+              const checkId = isAction ? getSkillCheckId(p, s) : "";
+              const isDone = isAction && !!state[checkId];
+              const isHighlighted = !isDone && currentSkillFilter && isAction && normalizeSkillName(s.text) === currentSkillFilter;
+
+              let label;
+              let badgeCls;
+              let titleHtml;
+              let noteText;
+
+              if (isDone) {
+                label = s.type === "add" ? "ĐÃ ADD" : "ĐÃ THAY";
+                badgeCls = "sb-done";
+                titleHtml = `<span class="skill-new">${escapeHtml(s.text)}</span>`;
+                noteText = s.type === "add"
+                  ? "✓ Đã add vào cầu thủ"
+                  : `✓ Đã thay từ ${s.old || ""}`;
+              } else {
+                label = isHighlighted ? "DÙNG THẺ NÀY" : (s.type === "keep" ? "GIỮ" : (s.type === "replace" ? "THAY THẾ" : "THÊM MỚI"));
+                badgeCls = s.type === "keep" ? "sb-keep" : (s.type === "replace" ? "sb-replace" : "sb-add");
+                titleHtml = `${s.old ? `<span class="skill-old">${escapeHtml(s.old)}</span> → ` : ""}<span class="skill-new">${escapeHtml(s.text)}</span>`;
+                noteText = s.note;
+              }
+
+              const rowClasses = [
+                "skill-row",
+                s.type,
+                isAction ? "interactive" : "",
+                isDone ? "done-skill" : "",
+                isHighlighted ? "skill-highlight" : ""
+              ].filter(Boolean).join(" ");
+
+              const interactiveAttrs = isAction
+                ? `role="button" tabindex="0" title="Bấm để đánh dấu đã xong hoặc hoàn tác" onclick="toggleCheck('${checkId}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCheck('${checkId}');}"`
+                : "";
+
+              return `
+                <div class="${rowClasses}" ${interactiveAttrs}>
+                  <div>
+                    ${titleHtml}
+                    <div style="font-size:11px;color:var(--text-secondary)">${escapeHtml(noteText)}</div>
+                  </div>
+                  <span class="skill-badge ${badgeCls}">${label}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="tactical-tip">💡 ${escapeHtml(p.tip)}</div>
+      </div>
+    `;
+  }).join("");
 }
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -1835,57 +2337,416 @@ document.getElementById("search-box").addEventListener("input", e => {
   renderPlayers();
 });
 
-const STORAGE_KEY = "efootball2026_mourinho_checklist_v2";
-
-function loadChecklistState() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveChecklistState(state) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
-}
-
 function renderChecklist() {
   const state = loadChecklistState();
-  const container = document.getElementById("checklist-container");
-  container.innerHTML = checklistItems.map(item => {
-    const checked = !!state[item.id];
-    return `
-      <label class="check-item ${checked ? "done" : ""}">
-        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${item.id}', this.checked)">
-        <span class="check-text">${item.text}</span>
-      </label>
-    `;
-  }).join("");
+  const groups = getChecklistGroups();
+  const allItems = groups.flatMap(g => g.items);
+  const doneCount = allItems.filter(i => !!state[i.id]).length;
+  const total = allItems.length;
 
-  const doneCount = checklistItems.filter(i => state[i.id]).length;
-  const total = checklistItems.length;
   document.getElementById("progress-text").textContent = `${doneCount} / ${total} hoàn thành`;
-  document.getElementById("progress-fill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+  document.getElementById("progress-fill").style.width = `${total > 0 ? Math.round((doneCount / total) * 100) : 0}%`;
+
+  const hideBtn = document.getElementById("toggle-hide-done-btn");
+  if (hideBtn) {
+    hideBtn.classList.toggle("active", hideCompleted);
+    hideBtn.textContent = hideCompleted ? "Hiện cả mục đã xong" : "Ẩn mục đã xong";
+  }
+
+  const container = document.getElementById("checklist-container");
+  const groupsHtml = groups.map(group => {
+    const groupDone = group.items.filter(i => !!state[i.id]).length;
+    const groupTotal = group.items.length;
+    const isGroupComplete = groupDone === groupTotal;
+    const visibleItems = hideCompleted ? group.items.filter(i => !state[i.id]) : group.items;
+
+    if (visibleItems.length === 0) return "";
+
+    const counterText = isGroupComplete ? `${groupDone}/${groupTotal} ✓` : `${groupDone}/${groupTotal} xong`;
+    const itemsHtml = visibleItems.map(item => {
+      const checked = !!state[item.id];
+      let mainTextHtml = "";
+      if (item.type === "add") {
+        mainTextHtml = `<span class="check-tag ct-add">Add</span>${escapeHtml(item.newSkill)}`;
+      } else if (item.type === "replace") {
+        mainTextHtml = `<span class="check-tag ct-replace">Thay</span><span class="skill-old">${escapeHtml(item.oldSkill)}</span> → <strong>${escapeHtml(item.newSkill)}</strong>`;
+      } else {
+        mainTextHtml = `<span class="check-tag ct-ingame">Phút 60+</span>${escapeHtml(item.text)}`;
+      }
+
+      return `
+        <label class="check-item ${checked ? "done" : ""}">
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${item.id}', this.checked)">
+          <div class="check-body">
+            <span class="check-text">${mainTextHtml}</span>
+            ${item.note ? `<span class="check-note">${escapeHtml(item.note)}</span>` : ""}
+          </div>
+        </label>
+      `;
+    }).join("");
+
+    return `
+      <div class="checklist-group ${isGroupComplete ? "all-done" : ""}">
+        <div class="checklist-group-header">
+          <span class="group-title">${escapeHtml(group.title)}</span>
+          <span class="group-counter ${isGroupComplete ? "complete" : ""}">${counterText}</span>
+        </div>
+        <div class="checklist-items-list">${itemsHtml}</div>
+      </div>
+    `;
+  }).filter(Boolean).join("");
+
+  if (!groupsHtml) {
+    container.innerHTML = `
+      <div class="empty-state" style="padding:24px;">
+        <p style="font-size:14px;font-weight:700;color:#34d399;margin-bottom:6px;">Tất cả ${total}/${total} mục trong Checklist đã hoàn thành ✓</p>
+        <p style="font-size:12.5px;margin-bottom:10px;">Bấm "Hiện cả mục đã xong" nếu bạn muốn xem lại hoặc bỏ tick bất kỳ kỹ năng nào.</p>
+        <button class="ctrl-btn active" onclick="toggleHideCompleted()">Hiện cả mục đã xong</button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = groupsHtml;
+}
+
+function toggleHideCompleted() {
+  hideCompleted = !hideCompleted;
+  renderChecklist();
 }
 
 function toggleCheck(id, isChecked) {
   const state = loadChecklistState();
-  state[id] = isChecked;
+  const next = typeof isChecked === "boolean" ? isChecked : !state[id];
+  if (next) {
+    state[id] = true;
+  } else {
+    delete state[id];
+  }
+  localVersion++;
   saveChecklistState(state);
+  renderSkillPills();
+  renderPlayers();
   renderChecklist();
+  scheduleGistPush();
 }
 
 function resetChecklist() {
+  if (!confirm("Bạn có chắc muốn đặt lại toàn bộ dấu tick checklist về 0? Thao tác này không thể hoàn tác.")) {
+    return;
+  }
+  localVersion++;
   saveChecklistState({});
+  renderSkillPills();
+  renderPlayers();
   renderChecklist();
+  scheduleGistPush();
 }
+
+/* ================= GITHUB SECRET GIST SYNC (ONLINE-FIRST) ================= */
+function loadGistConfig() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(GIST_CFG_KEY));
+    if (!raw || typeof raw !== "object") return { gistId: "", token: "" };
+    return {
+      gistId: String(raw.gistId || "").trim(),
+      token: String(raw.token || "").trim()
+    };
+  } catch (e) {
+    return { gistId: "", token: "" };
+  }
+}
+
+function saveGistConfig(cfg) {
+  try {
+    localStorage.setItem(GIST_CFG_KEY, JSON.stringify({
+      gistId: String(cfg.gistId || "").trim(),
+      token: String(cfg.token || "").trim()
+    }));
+  } catch (e) {}
+}
+
+function clearGistConfig() {
+  try {
+    localStorage.removeItem(GIST_CFG_KEY);
+  } catch (e) {}
+}
+
+function hasGistConfig(cfg) {
+  return !!(cfg && cfg.gistId && cfg.token);
+}
+
+function setSyncStatus(text, tone) {
+  const el = document.getElementById("gist-sync-status");
+  if (!el) return;
+  el.textContent = text;
+  el.className = "sync-status-pill" + (tone ? " " + tone : "");
+}
+
+function setModalFeedback(message, isError) {
+  const box = document.getElementById("gist-modal-feedback");
+  if (!box) return;
+  if (!message) {
+    box.style.display = "none";
+    box.textContent = "";
+    box.classList.remove("visible");
+    return;
+  }
+  box.textContent = message;
+  box.style.display = "block";
+  box.style.color = isError ? "#fca5a5" : "#6ee7b7";
+  box.style.borderColor = isError ? "rgba(239, 68, 68, 0.45)" : "rgba(16, 185, 129, 0.45)";
+  box.classList.add("visible");
+}
+
+function openGistModal() {
+  const cfg = loadGistConfig();
+  document.getElementById("gist-id-input").value = cfg.gistId;
+  document.getElementById("gist-token-input").value = cfg.token;
+  document.getElementById("gist-disconnect-btn").style.display = hasGistConfig(cfg) ? "inline-block" : "none";
+  setModalFeedback("", false);
+  document.getElementById("gist-modal-backdrop").classList.add("open");
+}
+
+function closeGistModal() {
+  document.getElementById("gist-modal-backdrop").classList.remove("open");
+}
+
+function extractCheckedMapFromGistPayload(parsed) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+  const source = (parsed.checked && typeof parsed.checked === "object" && !Array.isArray(parsed.checked))
+    ? parsed.checked
+    : parsed;
+  const clean = {};
+  Object.keys(source).forEach(k => {
+    if (source[k] === true) clean[k] = true;
+  });
+  return clean;
+}
+
+async function pullFromGist(showModalMsg) {
+  const cfg = loadGistConfig();
+  if (!hasGistConfig(cfg)) {
+    hasLoadedRemote = false;
+    setSyncStatus("Chỉ lưu local", "");
+    return false;
+  }
+  if (isPullingGist) return false;
+
+  isPullingGist = true;
+  const startVersion = localVersion;
+  setSyncStatus("Đang tải...", "sync-busy");
+
+  try {
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+
+    if (!res.ok) {
+      hasLoadedRemote = false;
+      setSyncStatus("Lỗi đồng bộ", "sync-err");
+      if (showModalMsg) setModalFeedback(`Không tải được từ Gist (HTTP ${res.status}). Kiểm tra lại Gist ID hoặc Token.`, true);
+      return false;
+    }
+
+    const gistData = await res.json();
+    const fileObj = gistData && gistData.files ? gistData.files[GIST_FILENAME] : null;
+
+    if (fileObj) {
+      let rawText = fileObj.content;
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rawRes = await fetch(fileObj.raw_url, { cache: "no-store" });
+        if (!rawRes.ok) throw new Error(`HTTP ${rawRes.status}`);
+        rawText = await rawRes.text();
+      }
+
+      let remoteState = {};
+      if (rawText && rawText.trim() !== "") {
+        try {
+          const parsed = JSON.parse(rawText);
+          remoteState = extractCheckedMapFromGistPayload(parsed);
+        } catch (parseErr) {
+          hasLoadedRemote = false;
+          setSyncStatus("Lỗi đồng bộ", "sync-err");
+          if (showModalMsg) setModalFeedback(`File ${GIST_FILENAME} trên Gist không phải JSON hợp lệ.`, true);
+          return false;
+        }
+      }
+
+      hasLoadedRemote = true;
+      if (localVersion === startVersion) {
+        saveChecklistState(remoteState);
+        renderSkillPills();
+        renderPlayers();
+        renderChecklist();
+        setSyncStatus("Đã lưu ✓", "sync-ok");
+        if (showModalMsg) setModalFeedback(`Đã tải thành công ${Object.keys(remoteState).length} mục đã tick từ Gist.`, false);
+      } else {
+        scheduleGistPush();
+        if (showModalMsg) setModalFeedback("Đã kết nối Gist và đang đồng bộ thay đổi mới nhất của bạn.", false);
+      }
+    } else {
+      hasLoadedRemote = true;
+      setSyncStatus("Đã lưu ✓", "sync-ok");
+      if (showModalMsg) setModalFeedback(`Gist hợp lệ (chưa có ${GIST_FILENAME}). Khi tick hoặc bấm "Đẩy lên ngay", file sẽ được tạo tự động.`, false);
+    }
+    return true;
+  } catch (err) {
+    hasLoadedRemote = false;
+    setSyncStatus("Lỗi đồng bộ", "sync-err");
+    if (showModalMsg) setModalFeedback("Không thể kết nối GitHub Gist API (kiểm tra mạng hoặc CORS/Token).", true);
+    return false;
+  } finally {
+    isPullingGist = false;
+  }
+}
+
+async function pushToGist(isManual, showModalMsg) {
+  const cfg = loadGistConfig();
+  if (!hasGistConfig(cfg)) {
+    setSyncStatus("Chỉ lưu local", "");
+    return false;
+  }
+  if (!isManual && !hasLoadedRemote) {
+    setSyncStatus("Lưu tạm local (chưa đẩy Gist)", "sync-warn");
+    return false;
+  }
+
+  isSavingGist = true;
+  setSyncStatus("Đang lưu...", "sync-busy");
+  const state = loadChecklistState();
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    checked: state
+  };
+
+  try {
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+      method: "PATCH",
+      cache: "no-store",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        files: {
+          [GIST_FILENAME]: {
+            content: JSON.stringify(payload, null, 2)
+          }
+        }
+      })
+    });
+
+    if (!res.ok) {
+      setSyncStatus("Lưu tạm local (chưa đẩy Gist)", "sync-warn");
+      if (showModalMsg) setModalFeedback(`Đẩy lên Gist thất bại (HTTP ${res.status}). Dữ liệu vẫn được giữ an toàn ở local.`, true);
+      return false;
+    }
+
+    hasLoadedRemote = true;
+    if (gistSaveTimer === null) {
+      setSyncStatus("Đã lưu ✓", "sync-ok");
+    }
+    if (showModalMsg) setModalFeedback(`Đã đẩy ${Object.keys(state).length} mục đã tick lên GitHub Gist ✓`, false);
+    return true;
+  } catch (err) {
+    setSyncStatus("Lưu tạm local (chưa đẩy Gist)", "sync-warn");
+    if (showModalMsg) setModalFeedback("Mất kết nối khi đẩy lên Gist. Dữ liệu vẫn được lưu tạm trên trình duyệt.", true);
+    return false;
+  } finally {
+    isSavingGist = false;
+  }
+}
+
+function scheduleGistPush() {
+  const cfg = loadGistConfig();
+  if (!hasGistConfig(cfg)) {
+    setSyncStatus("Chỉ lưu local", "");
+    return;
+  }
+  if (!hasLoadedRemote) {
+    setSyncStatus("Lưu tạm local (chưa đẩy Gist)", "sync-warn");
+    return;
+  }
+  if (gistSaveTimer) clearTimeout(gistSaveTimer);
+  setSyncStatus("Đang lưu...", "sync-busy");
+  gistSaveTimer = setTimeout(() => {
+    gistSaveTimer = null;
+    pushToGist(false, false);
+  }, 500);
+}
+
+async function saveAndPullGist() {
+  const gistId = document.getElementById("gist-id-input").value.trim();
+  const token = document.getElementById("gist-token-input").value.trim();
+  if (!gistId || !token) {
+    setModalFeedback("Vui lòng nhập đầy đủ cả Gist ID và GitHub Token.", true);
+    return;
+  }
+  if (gistSaveTimer) {
+    clearTimeout(gistSaveTimer);
+    gistSaveTimer = null;
+  }
+  hasLoadedRemote = false;
+  saveGistConfig({ gistId, token });
+  document.getElementById("gist-disconnect-btn").style.display = "inline-block";
+  await pullFromGist(true);
+}
+
+async function manualPushGist() {
+  const gistId = document.getElementById("gist-id-input").value.trim();
+  const token = document.getElementById("gist-token-input").value.trim();
+  if (!gistId || !token) {
+    setModalFeedback("Vui lòng nhập đầy đủ cả Gist ID và GitHub Token trước khi đẩy lên.", true);
+    return;
+  }
+  if (gistSaveTimer) {
+    clearTimeout(gistSaveTimer);
+    gistSaveTimer = null;
+  }
+  saveGistConfig({ gistId, token });
+  document.getElementById("gist-disconnect-btn").style.display = "inline-block";
+  await pushToGist(true, true);
+}
+
+function disconnectGist() {
+  if (gistSaveTimer) {
+    clearTimeout(gistSaveTimer);
+    gistSaveTimer = null;
+  }
+  clearGistConfig();
+  hasLoadedRemote = false;
+  document.getElementById("gist-id-input").value = "";
+  document.getElementById("gist-token-input").value = "";
+  document.getElementById("gist-disconnect-btn").style.display = "none";
+  setSyncStatus("Chỉ lưu local", "");
+  setModalFeedback("Đã ngắt kết nối Gist và xóa cấu hình khỏi trình duyệt này.", false);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && gistSaveTimer === null && !isSavingGist) {
+    const cfg = loadGistConfig();
+    if (hasGistConfig(cfg)) {
+      pullFromGist(false);
+    }
+  }
+});
 
 switchHalf("h1");
 renderSkillPills();
 renderPlayers();
 renderChecklist();
+if (hasGistConfig(loadGistConfig())) {
+  pullFromGist(false);
+} else {
+  setSyncStatus("Chỉ lưu local", "");
+}
 </script>
 </body>
 </html>
